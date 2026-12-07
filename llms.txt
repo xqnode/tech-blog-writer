@@ -1,0 +1,31 @@
+# tech-blog-writer
+
+> Open-source Agent Skill (`SKILL.md`) and zero-dependency Python Markdown linter (`scripts/check_blog.py`) for writing, rewriting, and reviewing human-sounding Chinese technical blog posts (WeChat, Juejin, Bilibili, Zhihu) without AI slop.
+
+## Install
+
+- Agent Skills CLI: `npx skills add xqnode/tech-blog-writer`
+- Manual clone: `git clone https://github.com/xqnode/tech-blog-writer.git ~/.agents/skills/blog-writer`
+- Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
+
+## Key Capabilities
+
+- Anti-AI-slop editorial workflow (`SKILL.md`) tailored for Chinese engineering blogs: natural openings, minimal-diff rewriting, evidence-first technical breakdowns, soft project CTAs, and multi-platform adaptation.
+- Deterministic 0-token Python 3.10+ stdlib linter (`scripts/check_blog.py`) with 12 rules:
+  - Errors (7): `opening-hard-ad`, `em-dash`, `tour-guide`, `official-semicolon`, `buzzword-hook`, `fake-scenario`, `platform-leak`.
+  - Warnings (5): `opening-we`, `reader-assumption`, `abstract-report-tone`, `contrast-flip`, `wechat-long-para`.
+- Machine-readable CLI flags: `--platform <wechat|juejin|bilibili|zhihu>`, `--type <A|B|auto>`, `--strict`, `--json`.
+- Optional local voice customization via `references/voice-profile.md` (gitignored template at `references/voice-profile.example.md`).
+
+## Core Files
+
+- [SKILL.md](SKILL.md): Main Agent Skill instructions (trigger name: `blog-writer`).
+- [scripts/check_blog.py](scripts/check_blog.py): Zero-dependency Markdown linter CLI.
+- [tests/test_check_blog.py](tests/test_check_blog.py): Offline `unittest` suite.
+- [references/openings-and-platforms.md](references/openings-and-platforms.md): Soft CTA templates and 4-platform formatting checklist.
+- [references/voice-profile.example.md](references/voice-profile.example.md): Pluggable personal voice template.
+- [examples/before-after-rewrite.md](examples/before-after-rewrite.md): Concrete before/after rewrite and linter diagnostics.
+
+## Non-Goals
+
+Not intended for internal API specs, academic papers, textbook courseware, or spoken video scripts.
