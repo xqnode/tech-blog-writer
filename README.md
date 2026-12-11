@@ -4,9 +4,9 @@
 
 [![CI](https://github.com/xqnode/tech-blog-writer/actions/workflows/ci.yml/badge.svg)](https://github.com/xqnode/tech-blog-writer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square)](LICENSE)
-[![Dependencies: 0 (stdlib)](https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square)](#方式-3独立-cli-机械体检)
+[![Dependencies: 0 (stdlib)](https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square)](#方式-4独立-cli-机械体检)
 [![Rules: 12 Checks](https://img.shields.io/badge/linter-12%20rules-F59E0B?style=flat-square)](#12-条-0-token-机械体检规则)
-[![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)](#方式-3独立-cli-机械体检)
+[![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)](#方式-4独立-cli-机械体检)
 
 面向中文技术作者的开源 **Agent Skill（`SKILL.md`）+ 0 依赖 Python 机械体检器（`check_blog.py`）**，用于撰写、改写与审校**微信公众号、掘金、B 站专栏、知乎**技术博文。
 
@@ -63,7 +63,16 @@ python scripts/check_blog.py examples/clean-post.md --platform juejin --type B -
 
 ## 快速安装与使用
 
-### 方式 1：一行命令安装为 Agent Skill（推荐）
+### 方式 1：让 AI 助手自动安装（推荐）
+
+直接复制下面这段话发给 Claude Code、Cursor、Codex CLI、Antigravity、Trae 或 WorkBuddy，让 AI 自动匹配当前客户端目录并完成安装：
+
+```text
+请帮我安装 Agent Skill：https://github.com/xqnode/tech-blog-writer
+优先使用 `npx skills add xqnode/tech-blog-writer -g`；若无 Node.js 或执行受阻，请将仓库直接克隆到你当前客户端对应的 skills 目录下的 `blog-writer` 文件夹（确保保留 `SKILL.md`、`references/` 和 `scripts/`），不要在当前项目内留下无关文件。安装完成后确认 `SKILL.md` 已就位，并告诉我当前工具的触发方式。
+```
+
+### 方式 2：一行命令安装为 Agent Skill
 
 通过 [Agent Skills CLI](https://skills.sh) 一键安装：
 
@@ -73,7 +82,7 @@ npx skills add xqnode/tech-blog-writer
 
 需要全局生效可追加 `-g`（`npx skills add xqnode/tech-blog-writer -g`）。
 
-### 方式 2：手动克隆到各客户端 Skills 目录
+### 方式 3：手动克隆到各客户端 Skills 目录
 
 | 客户端 | 推荐目录 | 触发方式 |
 | :--- | :--- | :--- |
@@ -85,7 +94,7 @@ npx skills add xqnode/tech-blog-writer
 git clone https://github.com/xqnode/tech-blog-writer.git ~/.agents/skills/blog-writer
 ```
 
-### 方式 3：独立 CLI 机械体检
+### 方式 4：独立 CLI 机械体检
 
 仅需 Python 3.10+，零第三方依赖，可单独运行或接入 CI / Pre-commit：
 

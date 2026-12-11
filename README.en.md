@@ -24,13 +24,28 @@ Instead of relying on vague "sound more natural" prompts, `tech-blog-writer` com
 
 ## Quick Install
 
+### Option 1: Let Your AI Coding Agent Install It (Recommended)
+
+Copy and send this prompt to Claude Code, Cursor, Codex CLI, Antigravity, Trae, or WorkBuddy to auto-detect your client's skills directory and install it:
+
+```text
+Install the Agent Skill from https://github.com/xqnode/tech-blog-writer.
+Prefer `npx skills add xqnode/tech-blog-writer -g`; if Node.js is unavailable or the command cannot run non-interactively, clone the repo directly into the `blog-writer` folder under your current client's skills directory (keeping `SKILL.md`, `references/`, and `scripts/`) without leaving stray files in my workspace. Verify `SKILL.md` is in place and tell me how to trigger `/blog-writer`.
+```
+
+### Option 2: Install via Agent Skills CLI
+
 Install in one command via the [Agent Skills CLI](https://skills.sh):
 
 ```bash
 npx skills add xqnode/tech-blog-writer
 ```
 
-Or clone manually into your host's skills directory:
+Add `-g` for global availability across projects (`npx skills add xqnode/tech-blog-writer -g`).
+
+### Option 3: Manual Clone
+
+Clone directly into your host's skills directory:
 
 ```bash
 # Codex CLI / Antigravity / DeepSeek Harness

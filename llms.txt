@@ -4,7 +4,8 @@
 
 ## Install
 
-- Agent Skills CLI: `npx skills add xqnode/tech-blog-writer`
+- AI-assisted install (recommended): ask your coding agent to install `https://github.com/xqnode/tech-blog-writer` into the current client's skills directory as `blog-writer` (via `npx skills add` or direct `git clone`)
+- Agent Skills CLI: `npx skills add xqnode/tech-blog-writer` (append `-g` for global install)
 - Manual clone: `git clone https://github.com/xqnode/tech-blog-writer.git ~/.agents/skills/blog-writer`
 - Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
 
