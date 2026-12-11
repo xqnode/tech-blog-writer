@@ -4,10 +4,17 @@
 
 ## Install
 
-- AI-assisted install (recommended): ask your coding agent to install `https://github.com/xqnode/tech-blog-writer` into the current client's skills directory as `blog-writer` (via `npx skills add` or direct `git clone`)
-- Agent Skills CLI: `npx skills add xqnode/tech-blog-writer` (append `-g` for global install)
-- Manual clone: `git clone https://github.com/xqnode/tech-blog-writer.git ~/.agents/skills/blog-writer`
+- AI-assisted install (recommended): send `Please install the Agent Skill: https://github.com/xqnode/tech-blog-writer` and `Then tell me how to use it.` to your AI coding agent.
+- Agent Skills CLI: `npx skills add xqnode/tech-blog-writer -g` (requires Node.js; drop `-g` for project-only install).
+- Prerequisites: Python 3.10+ (stdlib only; use `python3` on macOS/Linux if `python` is unavailable) enables automated 0-token mechanical linting via `scripts/check_blog.py`; without Python, editorial rules in `SKILL.md` still work.
 - Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
+
+## Usage & Workflows
+
+- Trigger inside a draft directory or local project repository via `/blog-writer` (or plain language such as "Use blog-writer to rewrite this Juejin draft without AI slop").
+- Rewrite / edit mode (priority when notes, code, PRs, or a draft are provided): applies minimal-diff anti-AI-slop edits, preserves real facts and metrics, and leaves explicit `[待补具体报错/数据]` placeholders when evidence is missing.
+- Draft / diagnose mode: confirms target platform (`wechat`, `juejin`, `bilibili`, `zhihu`) and article type (Type A project launch vs. Type B technical deep-dive/postmortem); diagnosis-only requests flag issues without rewriting; asks up to 3 questions or narrows scope instead of padding length when source material is thin.
+- Final delivery gate: runs `python <skill-dir>/scripts/check_blog.py <draft> --platform <wechat|juejin|bilibili|zhihu> --type <A|B|auto>` (`--strict` / `--json` optional) to clear all `ERROR` findings and review `WARN` findings.
 
 ## Key Capabilities
 
@@ -20,13 +27,13 @@
 
 ## Core Files
 
-- [SKILL.md](SKILL.md): Main Agent Skill instructions (trigger name: `blog-writer`).
+- [SKILL.md](SKILL.md): Main Agent Skill instructions (trigger command: `/blog-writer`).
 - [scripts/check_blog.py](scripts/check_blog.py): Zero-dependency Markdown linter CLI.
-- [tests/test_check_blog.py](tests/test_check_blog.py): Offline `unittest` suite.
+- [tests/test_check_blog.py](tests/test_check_blog.py): Offline `unittest` suite (11 tests).
 - [references/openings-and-platforms.md](references/openings-and-platforms.md): Soft CTA templates and 4-platform formatting checklist.
 - [references/voice-profile.example.md](references/voice-profile.example.md): Pluggable personal voice template.
 - [examples/before-after-rewrite.md](examples/before-after-rewrite.md): Concrete before/after rewrite and linter diagnostics.
 
 ## Non-Goals
 
-Not intended for internal API specs, academic papers, textbook courseware, or spoken video scripts.
+Not intended for internal API specs, academic papers, textbook courseware, spoken video scripts, or automated factual verification.
